@@ -15,7 +15,7 @@ export default function JoinPage() {
   return (
     <main id="content">
       <PageHead title="Join us" lead="Volunteers, organisations and partners all join for free."
-        photo={{ src: '/photos/nairobi-volunteers.jpg', alt: 'Volunteers in green shirts and caps stand among plants they are tending' }} />
+        photo={{ src: '/photos/wajir-digging.jpg', alt: 'Volunteers and soldiers dig holes for seedlings in the red ground of Wajir' }} />
       <ul className="wrap py-8 sm:py-14">
         {WAYS.map(w => (
           <li key={w.href} className="grid gap-4 border-b border-line py-9 last:border-0 md:grid-cols-[1fr_1.4fr_auto] md:items-center md:gap-12">

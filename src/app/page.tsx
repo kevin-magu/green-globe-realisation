@@ -77,7 +77,7 @@ export default async function HomePage() {
 
       <section className="bg-soil text-white lg:grid lg:min-h-[32rem] lg:grid-cols-2">
         <div className="relative aspect-[3/2] lg:aspect-auto">
-          <Image src="/photos/seedball-catapult.jpg" alt="A volunteer in a Green Globe Realisation shirt uses a catapult to fire a seedball over dry land" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+          <Image src="/photos/tree-nursery.jpg" alt="A man in a Green Globe Realisation vest walks between rows of seedlings in a tree nursery" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
         </div>
         <div className="flex flex-col justify-center px-5 py-14 sm:px-8 lg:py-20 lg:pl-14 lg:pr-[max(3rem,calc((100vw-84rem)/2+3rem))]">
           <h2 className="title-2">Spend a day with us</h2>

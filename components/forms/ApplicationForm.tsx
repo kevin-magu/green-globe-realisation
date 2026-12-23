@@ -29,7 +29,7 @@ function Input({ f, sent, error }: { f: FieldDef; sent?: string[]; error?: strin
   const describedBy = [f.hint && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(' ') || undefined;
   const label = <>{f.label}{!f.required && <span className="font-normal text-ink/70"> (optional)</span>}</>;
   const shared = { id, name: f.name, 'aria-invalid': !!error, 'aria-describedby': describedBy, className: inputClass(error) };
-  const hint = f.hint && <p id={`${id}-hint`} className="mt-1 text-[15px] text-ink/70">{f.hint}</p>;
+  const hint = f.hint && <p id={`${id}-hint`} className="mt-2 text-[15px] text-ink/70">{f.hint}</p>;
 
   if (f.type === 'checks') {
     return (
@@ -49,7 +49,6 @@ function Input({ f, sent, error }: { f: FieldDef; sent?: string[]; error?: strin
   return (
     <div>
       <label htmlFor={id} className="font-semibold">{label}</label>
-      {hint}
       {f.type === 'textarea' ? <textarea rows={5} maxLength={f.max} defaultValue={sent?.[0]} {...shared} />
         : f.type === 'select' ? (
           <select key={sent?.[0]} defaultValue={sent?.[0] ?? ''} {...shared}>
@@ -57,6 +56,7 @@ function Input({ f, sent, error }: { f: FieldDef; sent?: string[]; error?: strin
             {f.options!.map(o => <option key={o}>{o}</option>)}
           </select>
         ) : <input type={f.type ?? 'text'} inputMode={f.type === 'url' ? 'url' : undefined} autoComplete={f.autoComplete} maxLength={f.max} defaultValue={sent?.[0]} {...shared} />}
+      {hint}
       <FieldError id={id} error={error} />
     </div>
   );
@@ -98,7 +98,7 @@ export default function ApplicationForm({ kind }: { kind: ApplicationKind }) {
       <input type="hidden" name="kind" value={kind} />
       <Result state={state} />
       {rows.map(row => (
-        <div key={row[0].name} className={row.length === 2 ? 'grid items-end gap-6 sm:grid-cols-2' : ''}>
+        <div key={row[0].name} className={row.length === 2 ? 'grid items-start gap-6 sm:grid-cols-2' : ''}>
           {row.map(f => <Input key={f.name} f={f} sent={state.sent?.[f.name]} error={e[f.name]} />)}
         </div>
       ))}

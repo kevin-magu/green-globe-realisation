@@ -57,10 +57,10 @@ export default function Navbar({ programmes }: { programmes: Item[] }) {
 
   return (
     <header ref={bar} className="sticky top-0 z-50 border-b border-line bg-white">
-      <div className="wrap flex h-[72px] items-center justify-between gap-6">
-        <Link href="/" onClick={close} className="flex shrink-0 items-center gap-3">
+      <div className="wrap flex h-[72px] items-center justify-between gap-3 sm:gap-6">
+        <Link href="/" onClick={close} className="flex shrink-0 items-center gap-2 sm:gap-3">
           <Image src="/logos/ggr-green.png" alt="" width={48} height={46} priority className="h-10 w-auto" />
-          <span className="text-[17px] font-semibold leading-[1.1] tracking-display">Green Globe<br />Realisation</span>
+          <span className="text-[15px] font-semibold leading-[1.1] min-[360px]:text-[17px] tracking-display">Green Globe<br />Realisation</span>
         </Link>
 
         <nav aria-label="Main" className="hidden items-center min-[1100px]:flex">
@@ -93,8 +93,8 @@ export default function Navbar({ programmes }: { programmes: Item[] }) {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
-          <Link href="/donate" onClick={close} className="btn btn-brand min-h-11 px-5 py-2 text-[15px]">Donate</Link>
+        <div className="flex items-center gap-1 sm:gap-2">
+          <Link href="/donate" onClick={close} className="btn btn-brand min-h-11 px-4 py-2 sm:px-5 text-[15px]">Donate</Link>
           <button type="button" onClick={() => setOpen(o => !o)} aria-expanded={open} aria-controls="phone-menu" aria-label={open ? 'Close menu' : 'Open menu'}
             className="-mr-2 flex h-11 w-11 items-center justify-center rounded-md hover:bg-mist min-[1100px]:hidden">
             {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}

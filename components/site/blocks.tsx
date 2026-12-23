@@ -63,7 +63,7 @@ export function ProjectCard({ project, large = false }: { project: Project; larg
       <h3 className={`mt-5 ${large ? 'title-2' : 'title-3'}`}>
         <Link href={`/projects/${project.slug}`} className="decoration-2 underline-offset-4 after:absolute after:inset-0 group-hover:underline">{project.title}</Link>
       </h3>
-      <p className="mt-1.5 text-[15px] text-ink/75">{[project.location, PROJECT_STATUS[project.status]].filter(Boolean).join(', ')}</p>
+      <p className="mt-1.5 text-[15px] text-ink/75">{[project.location, project.status !== 'complete' && PROJECT_STATUS[project.status].toLowerCase()].filter(Boolean).join(', ')}</p>
       {large && <p className="mt-3 max-w-[60ch] text-[1.0625rem] leading-relaxed">{project.summary}</p>}
     </article>
   );
