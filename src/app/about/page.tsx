@@ -28,7 +28,7 @@ export default async function AboutPage() {
       <section className="wrap grid gap-12 py-16 sm:py-24 lg:grid-cols-2 lg:gap-20">
         <div>
           <h2 className="title-2">Our mission</h2>
-          <Paragraphs className="mt-5" text="We protect the environment in North Eastern Kenya. We look for solutions that last, that protect plants, animals and natural resources, and that local communities can carry on themselves." />
+          <Paragraphs className="mt-5" text="We protect the environment in North Eastern Kenya and in the other parts of the country where we work. We look for solutions that last, that protect plants, animals and natural resources, and that local communities can carry on themselves." />
         </div>
         <div>
           <h2 className="title-2">Our vision</h2>

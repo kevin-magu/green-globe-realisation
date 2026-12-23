@@ -8,7 +8,7 @@ const WAYS = [
   { href: '/join/volunteer', name: 'As a volunteer', text: 'For one person. Plant trees, help in a nursery, teach in a school or collect data. Training is included.', action: 'Sign up' },
   { href: '/join/organisation', name: 'As an organisation', text: 'For companies, schools and community groups whose staff or members want to take part together.', action: 'Register your organisation' },
   { href: '/join/partner', name: 'As a partner', text: 'For organisations that want to fund a project, run one with us, or share equipment and knowledge.', action: 'Apply' },
-  { href: '/contact?topic=membership', name: 'As an executive', text: 'Executive members help decide what we do next. They join by invitation, so please write to us first.', action: 'Write to us' },
+  { href: '/contact?topic=membership', name: 'As an executive', text: 'Executive members help decide what we do next. If you would like to be considered, write to us first.', action: 'Write to us' },
 ];
 
 export default function JoinPage() {
