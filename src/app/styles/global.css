@@ -1,0 +1,91 @@
+@import "tailwindcss";
+@source "../../../components";
+
+@theme {
+  /* Logo green, darkened for text and buttons: 7.0:1 on white */
+  --color-brand: #245f14;
+  --color-brand-dark: #173f0d;
+  --color-leaf: #327e1a;
+  --color-leaf-tint: #a9dc8f;
+  /* Dark sections and the footer */
+  --color-forest: #10240c;
+  /* The red ground in the Wajir photos */
+  --color-soil: #a8441f;
+  --color-ink: #151c13;
+  --color-mist: #f1f4ec;
+  --color-line: #d9dfd1;
+}
+
+@theme inline {
+  --font-sans: var(--font-site), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-site), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --tracking-display: -0.025em;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+  body { @apply bg-white font-sans text-ink antialiased; }
+  h1, h2, h3, h4 { @apply font-semibold tracking-display text-balance; }
+
+  /* Everything clickable shows the hand cursor. Tailwind v4 gives buttons the arrow by default. */
+  a[href], button:not(:disabled), select:not(:disabled), summary, label[for], label:has(input),
+  input[type='checkbox'], input[type='radio'], input[type='file'], [role='button'] { cursor: pointer; }
+  button:disabled, select:disabled, input:disabled { cursor: not-allowed; }
+
+  :focus-visible { outline: 3px solid var(--color-leaf); outline-offset: 3px; }
+  ::selection { @apply bg-brand text-white; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[84rem] px-5 sm:px-8 lg:px-12; }
+  .title-1 { @apply text-[2.5rem] leading-[1.04] sm:text-[3.25rem] lg:text-[4rem]; }
+  .title-2 { @apply text-[1.9rem] leading-[1.1] sm:text-[2.4rem] lg:text-[2.75rem]; }
+  .title-3 { @apply text-[1.3rem] leading-[1.2] sm:text-[1.5rem]; }
+  .lead { @apply text-[1.125rem] leading-[1.6] sm:text-[1.25rem]; }
+  .btn { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-md px-6 py-3 text-center text-base font-semibold transition-colors; }
+  .btn-brand { @apply bg-brand text-white hover:bg-brand-dark; }
+  .btn-light { @apply bg-white text-ink hover:bg-leaf-tint; }
+  .btn-outline { @apply border border-ink/30 text-ink hover:border-ink hover:bg-ink hover:text-white; }
+  .btn-outline-light { @apply border border-white/45 text-white hover:bg-white hover:text-ink; }
+  .link { @apply font-semibold text-brand underline decoration-brand/35 decoration-2 underline-offset-[5px] transition-colors hover:decoration-brand; }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { scrollbar-width: none; }
+}
+
+/* Story editor: the same typography as a published story (ArticleBody). */
+.ggr-prose { color: #1f2937; font-size: 18px; line-height: 1.8; }
+.ggr-prose > * + * { margin-top: 1.25em; }
+.ggr-prose p { margin: 0; }
+.ggr-prose > p + p { margin-top: 1.1em; }
+.ggr-prose h2 { font-family: var(--font-display); font-weight: 600; letter-spacing: var(--tracking-display); font-size: 1.7rem; line-height: 1.25; color: var(--color-ink); margin-top: 1.8em; }
+.ggr-prose h3 { font-family: var(--font-display); font-weight: 600; letter-spacing: var(--tracking-display); font-size: 1.3rem; line-height: 1.3; color: var(--color-ink); margin-top: 1.6em; }
+.ggr-prose strong { font-weight: 600; color: var(--color-ink); }
+.ggr-prose a { color: var(--color-brand); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: color-mix(in srgb, var(--color-brand) 40%, transparent); }
+.ggr-prose ul { list-style: disc; padding-left: 1.5em; }
+.ggr-prose ol { list-style: decimal; padding-left: 1.5em; }
+.ggr-prose li { padding-left: 0.25em; }
+.ggr-prose li::marker { color: var(--color-brand); }
+.ggr-prose li > p { margin: 0.3em 0; }
+.ggr-prose blockquote { border-left: 3px solid var(--color-brand); padding-left: 1.5rem; font-family: var(--font-display); font-size: 1.4rem; font-weight: 500; line-height: 1.4; color: var(--color-ink); }
+.ggr-prose hr { border: 0; border-top: 2px solid #e5e7eb; width: 6rem; margin: 2.5em auto; }
+.ggr-prose hr.ProseMirror-selectednode { border-top-color: var(--color-brand); }
+.ggr-prose p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  color: #9ca3af;
+  float: left;
+  height: 0;
+  pointer-events: none;
+}
+@media (max-width: 640px) {
+  .ggr-prose { font-size: 17px; }
+  .ggr-prose h2 { font-size: 1.45rem; }
+  .ggr-prose blockquote { font-size: 1.2rem; padding-left: 1rem; }
+}

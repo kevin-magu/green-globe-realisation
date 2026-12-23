@@ -1,0 +1,152 @@
+{
+  "programmes": [
+    {
+      "slug": "reforestation", "legacyId": 21, "name": "Reforestation",
+      "tagline": "Indigenous trees for Wajir, Siaya and other parts of Kenya that have lost their cover.",
+      "body": "Green Globe Realisation plants trees across Kenya. The team first studies which areas have been degraded or need planting, then goes out with schools, volunteers and government agencies to do the work.\n\nDrought, deforestation and poor farming practice have left many parts of the country bare. Seedlings are raised in nurseries and planted in degraded ground, and in Wajir the team has also thrown acacia seedballs across dry land around a school.\n\nAnyone can take part in a planting day. Send us an email or sign up as a volunteer.",
+      "objectives": ["Plant indigenous trees in deforested and degraded areas across Kenya.", "Train communities and hand out seedlings so that they can lead the planting themselves.", "Bring back tree cover in places that are prone to drought.", "Teach people how to look after the trees once they are in the ground."],
+      "image": "/photos/wajir-planting-women-kdf.jpg", "imageAlt": "A woman in an orange dress, a soldier and a Green Globe Realisation member press red soil around a new seedling in Wajir"
+    },
+    {
+      "slug": "biomedical-waste", "legacyId": 23, "name": "Biomedical waste management",
+      "tagline": "Safe sorting, transport and disposal of waste from hospitals and clinics.",
+      "body": "Hospitals and clinics produce waste that can hurt people: needles, chemicals, infected dressings and human tissue. When it is mixed with ordinary rubbish, all of it becomes dangerous.\n\nWe help health facilities separate that waste where it is produced, using colour-coded bins, and dispose of it by incineration or another approved treatment. The work follows Kenya's Environmental Management and Coordination Act of 1999.\n\nWe work with private facilities in Nairobi County and with public hospitals, including Kenyatta National Hospital, on shared treatment facilities and on training for medical staff.",
+      "objectives": ["Collect, separate and dispose of biomedical waste safely in health facilities and communities.", "Lower the risk that infectious and hazardous waste poses to people and to the environment.", "Train health workers in how to handle biomedical waste.", "Help institutions understand the waste rules and follow them."],
+      "image": null, "imageAlt": ""
+    },
+    {
+      "slug": "wetlands-and-mangroves", "legacyId": 24, "name": "Wetlands and mangroves",
+      "tagline": "Restoring the Lorian Swamp in northern Kenya and the mangrove forests on the coast.",
+      "body": "Two places are at the centre of this programme. One is the Lorian Swamp in northern Kenya. The other is the mangrove forest along the Kenyan coast.\n\nBoth hold water, shelter wildlife and support the people who live beside them, and both have been degraded. We work with those communities to restore them, and base the work on research into what each place needs.",
+      "objectives": ["Restore degraded land around wetlands through planting and better land management.", "Protect native species in the swamp and in the mangroves.", "Repair wetlands and coastal forest so that they hold up against drought and erosion.", "Train the people who live nearby and involve them in the work."],
+      "image": "/photos/lamu-mangroves.jpg", "imageAlt": "Mangrove branches and breathing roots above dark water on the Kenyan coast"
+    },
+    {
+      "slug": "clean-energy", "legacyId": 25, "name": "Clean energy",
+      "tagline": "Solar, biogas and other renewable energy for rural homes without a reliable supply.",
+      "body": "Many rural households in Kenya still cook with firewood and have no dependable electricity. This programme promotes solar, biogas and other renewable energy in those communities.\n\nWe plan the work with local people so that the systems are affordable and can be maintained by the community that uses them.",
+      "objectives": ["Promote solar and other renewable energy in rural areas that lack supply.", "Cut the use of fossil fuels and firewood by offering affordable alternatives.", "Train local people to install, maintain and manage the systems.", "Lower carbon emissions as more homes switch to clean energy."],
+      "image": null, "imageAlt": ""
+    },
+    {
+      "slug": "sustainable-agriculture", "legacyId": 26, "name": "Sustainable agriculture",
+      "tagline": "Training for farmers in soil care, water use and indigenous crops.",
+      "body": "We train farmers in methods that suit a changing climate: rebuilding the soil, using less water and going back to indigenous crops.\n\nThe training is practical. It combines what farmers already know about their land with newer techniques.",
+      "objectives": ["Promote farming methods that hold up when the weather changes.", "Rebuild soil with organic inputs and mixed planting.", "Train farmers in land use, water conservation and handling the crop after harvest.", "Help farmers work together and reach markets."],
+      "image": null, "imageAlt": ""
+    },
+    {
+      "slug": "environmental-education", "legacyId": 27, "name": "Environmental education",
+      "tagline": "Workshops, nature clubs and planting days with schools and youth groups.",
+      "body": "We work with students, teachers, youth groups and local leaders. The programme runs workshops, nature clubs, school planting days and lessons in the field.\n\nThe content is practical and suited to the age of the group. In Wajir, students from Shaletey Secondary School planted seedlings with us on World Environment Day in 2024.",
+      "objectives": ["Teach people about the environment through schools, workshops and community visits.", "Give young people the skills to look after the land around them.", "Encourage habits that protect the environment at home and at school.", "Bring environmental education into schools, youth programmes and local government."],
+      "image": "/photos/school-planting.jpg", "imageAlt": "Two women plant a seedling in stony ground while students in uniform watch from behind"
+    }
+  ],
+  "projects": [
+    {
+      "slug": "tree-planting-and-seedball-throwing", "legacyId": 4, "programme": "reforestation", "title": "Tree planting and seedball throwing", "status": "complete", "location": "Wajir County",
+      "summary": "More than 700 seedlings went into the ground at Wajir Air Base Camp and Shaletey Secondary School, and over 3,500 acacia seedballs were thrown across the school's land.",
+      "body": "The team worked at two sites in Wajir County, Wajir Air Base Camp and Shaletey Secondary School. More than 700 seedlings were planted and over 3,500 acacia seedballs were thrown around the school's land.\n\nFarah Ali Farah, Executive Director of Green Globe Realisation, coordinated the work from start to finish. Abdishakur Abdisalan Sheikh, County Director of Environment at NEMA Wajir, took part, and so did Dr Ahmed Abdikadir Abdi, Director of Environment and Climate Change.\n\nNEMA, the Kenya Forest Service, the Kenya Army, the Kenya Air Force and the Kenya Red Cross Society supported the work alongside Madina Football Club, local business people and young people from Wajir.",
+      "stats": [{"value": "700+", "label": "Seedlings planted"}, {"value": "3,500+", "label": "Acacia seedballs thrown"}],
+      "images": [
+        {"src": "/photos/seedball-catapult.jpg", "alt": "A volunteer in a Green Globe Realisation shirt uses a catapult to fire a seedball over dry land"},
+        {"src": "/photos/wajir-air-base-planting-1.jpg", "alt": "A soldier in blue camouflage and a Green Globe Realisation member lower a seedling into the ground"},
+        {"src": "/photos/wajir-air-base-planting-2.jpg", "alt": "Two people firm the soil around a small acacia seedling"},
+        {"src": "/photos/wajir-seedling-army.jpg", "alt": "A soldier and a Green Globe Realisation member plant a seedling side by side"},
+        {"src": "/photos/wajir-air-base-planting-3.jpg", "alt": "Planting at Wajir Air Base Camp with acacia trees behind"},
+        {"src": "/photos/wajir-air-base-planting-4.jpg", "alt": "Two men set a seedling in red soil at Wajir Air Base Camp"}
+      ],
+      "featured": true
+    },
+    {
+      "slug": "greening-wajir", "legacyId": 1, "programme": "reforestation", "title": "Greening Wajir", "status": "complete", "location": "Shaletey Secondary School, Wajir",
+      "summary": "Students, local leaders and partners planted indigenous seedlings at Shaletey Secondary School on World Environment Day, 5 June 2024.",
+      "body": "On 5 June 2024 Green Globe Realisation marked World Environment Day in Wajir with a planting day at Shaletey Secondary School and in the areas around it. The global theme that year was land restoration, desertification and drought resilience.\n\nStudents planted indigenous seedlings together with community members, local leaders and partners. Wajir is arid, and the trees were planted to restore degraded land and slow the spread of desert.",
+      "stats": [{"value": "1,000", "label": "Trees planted"}, {"value": "20+", "label": "Communities helped"}],
+      "images": [
+        {"src": "/photos/world-environment-day-students-2.jpg", "alt": "Students in Green Globe Realisation shirts hold seedlings in front of a World Environment Day banner dated 5 June 2024"},
+        {"src": "/photos/world-environment-day-students-1.jpg", "alt": "Students in brown and black uniforms hold seedlings in front of the World Environment Day banner"},
+        {"src": "/photos/world-environment-day-students-3.jpg", "alt": "Students and a Green Globe Realisation member stand together with seedlings in their hands"}
+      ],
+      "featured": true
+    },
+    {
+      "slug": "reforestation-in-wajir", "legacyId": 3, "programme": "reforestation", "title": "Reforestation in Wajir", "status": "complete", "location": "Sabunley Secondary School, Wajir",
+      "summary": "A planting day at Sabunley Secondary School, held together with the handover of the school's new perimeter wall.",
+      "body": "Green Globe Realisation, represented by Farah Ali Farah, planted trees at Sabunley Secondary School with officials and partners.\n\nThe school's newly built perimeter wall was handed over at the same event. The guests included Mohamed Ibrahim Amin, Director of the Directorate of Criminal Investigations, Mohamed Aden Daudi, Member of Parliament for Wajir East, and John Gichohi, County Police Commander.",
+      "stats": [{"value": "1,000", "label": "Trees planted"}, {"value": "100+", "label": "Acres replanted"}],
+      "images": [
+        {"src": "/photos/sabunley-planting-1.jpg", "alt": "Two men kneel to plant a seedling in red soil at Sabunley Secondary School"},
+        {"src": "/photos/sabunley-planting-3.jpg", "alt": "Guests gather around a newly planted tree at Sabunley Secondary School"},
+        {"src": "/photos/sabunley-planting-2.jpg", "alt": "A seedling is lowered into the ground next to a blue watering can"},
+        {"src": "/photos/sabunley-planting-4.jpg", "alt": "A Green Globe Realisation member reaches into a planting hole to settle the roots"}
+      ],
+      "featured": true
+    },
+    {
+      "slug": "greening-siaya-county", "legacyId": 5, "programme": "reforestation", "title": "Greening Siaya County", "status": "complete", "location": "Siaya County",
+      "summary": "Schools, community members and county officials planted several indigenous species in Siaya, in western Kenya.",
+      "body": "In Siaya County, in western Kenya, the team planted several indigenous tree species on degraded land. Local schools, community members and county officials took part.\n\nThe day was also used to teach. Young people and residents learned what trees do for the soil and for the people who live near them.",
+      "stats": [{"value": "1,000", "label": "Trees planted"}, {"value": "20+", "label": "Communities helped"}],
+      "images": [
+        {"src": "/photos/siaya-digging.jpg", "alt": "A volunteer in gumboots digs around a seedling in Siaya while others kneel to help"},
+        {"src": "/photos/siaya-planting-3.jpg", "alt": "Rangers water a newly planted seedling from a yellow watering can"},
+        {"src": "/photos/siaya-watering-can.jpg", "alt": "A seedling is watered in red soil in Siaya"},
+        {"src": "/photos/siaya-planting-1.jpg", "alt": "A Green Globe Realisation member firms the ground around a seedling with a spade"}
+      ],
+      "featured": false
+    }
+  ],
+  "posts": [
+    {
+      "kind": "story", "slug": "women-leading-conservation-in-wajir", "legacyId": 2, "programme": "reforestation", "title": "Women lead the planting in Wajir", "location": "Wajir", "publishedAt": "2025-06-13T09:59:29Z",
+      "dek": "They run nurseries, teach their neighbours and organise planting days.",
+      "paragraphs": [
+        "Women in Wajir are running tree nurseries, teaching their neighbours about the environment and organising planting days through Green Globe Realisation's programmes.",
+        "They have led community planting and brought households together to prepare for drought and a changing climate. In the nurseries they look after seedlings until they are strong enough to be planted out in degraded land.",
+        "Students have joined in too. At Shaletey Secondary School girls carried seedlings to the World Environment Day planting on 5 June 2024."
+      ],
+      "cover": {"src": "/photos/school-planting.jpg", "alt": "Two women plant a seedling in stony ground while students in uniform watch from behind"},
+      "gallery": [
+        {"src": "/photos/world-environment-day-students-1.jpg", "alt": "Students in brown and black uniforms hold seedlings in front of the World Environment Day banner"},
+        {"src": "/photos/officer-planting.jpg", "alt": "An officer in uniform bends to set a seedling in the ground"}
+      ]
+    },
+    {
+      "kind": "story", "slug": "security-officers-plant-trees-in-wajir", "legacyId": 3, "programme": "reforestation", "title": "Soldiers and police plant trees in Wajir", "location": "Wajir", "publishedAt": "2025-06-13T10:05:42Z",
+      "dek": "The Kenya Defence Forces and the National Police Service have joined planting drives and clean-ups.",
+      "paragraphs": [
+        "The Kenya Defence Forces and the National Police Service have been planting trees in Wajir with Green Globe Realisation and people from the area.",
+        "Other local security agencies have come along as well. They have taken part in organised planting drives and in clean-ups, and they give people, time and transport to the work.",
+        "One of the planting sites was Wajir Air Base Camp. More than 700 seedlings were planted there and at Shaletey Secondary School."
+      ],
+      "cover": {"src": "/photos/wajir-soldier-watering.jpg", "alt": "A soldier and a man in a striped shirt plant a seedling beside a watering can"},
+      "gallery": [
+        {"src": "/photos/wajir-air-base-planting-3.jpg", "alt": "Planting at Wajir Air Base Camp with acacia trees behind"},
+        {"src": "/photos/tree-growing-day-kws.jpg", "alt": "An officer digs next to a new tree at a tree growing day event"}
+      ]
+    },
+    {
+      "kind": "story", "slug": "planting-with-schools-in-siaya", "legacyId": 1, "programme": "reforestation", "title": "Planting with schools in Siaya", "location": "Siaya", "publishedAt": "2025-06-13T09:50:16Z",
+      "dek": "A thousand indigenous trees, planted with students, residents and county officials.",
+      "paragraphs": [
+        "A thousand indigenous trees have been planted in Siaya County, in western Kenya, by local schools, residents and Green Globe Realisation.",
+        "County officials came too. The land had been degraded and the team planted several species on it.",
+        "The day was also a lesson. Young people and residents learned what trees do over the years for the land and for the people who live on it."
+      ],
+      "cover": {"src": "/photos/siaya-planting-3.jpg", "alt": "Rangers water a newly planted seedling from a yellow watering can"},
+      "gallery": [
+        {"src": "/photos/siaya-planting-2.jpg", "alt": "A volunteer plants a seedling while rangers and residents look on"},
+        {"src": "/photos/siaya-seedling.jpg", "alt": "A young tree with broad leaves in freshly dug soil"}
+      ]
+    }
+  ],
+  "people": [
+    {
+      "slug": "farah-ali-farah", "name": "Farah Ali Farah", "role": "Executive Director",
+      "bio": "Farah Ali Farah leads Green Globe Realisation. Farah coordinated the planting at Wajir Air Base Camp and Shaletey Secondary School, where more than 700 seedlings were planted, and represented the organisation at the planting day at Sabunley Secondary School.",
+      "photo": null, "linkedin": "", "twitter": ""
+    }
+  ]
+}

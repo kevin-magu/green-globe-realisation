@@ -1,0 +1,9 @@
+# Remote settings for the Green Globe Realisation project. `supabase config push`
+# only changes what this file declares.
+
+project_id = "green-globe-realisation"
+
+[api]
+# The site talks to Postgres directly over the pooler, as the restricted
+# ggr_app role. The public REST and GraphQL Data API is not used, so it is off.
+enabled = false
