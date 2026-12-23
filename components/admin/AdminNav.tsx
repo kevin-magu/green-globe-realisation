@@ -16,12 +16,12 @@ export default function AdminNav({ items }: { items: { href: string; label: stri
                 href={item.href}
                 aria-current={active ? 'page' : undefined}
                 className={`block whitespace-nowrap border-b-2 px-4 py-3 text-[14px] font-medium transition-colors ${
-                  active ? 'border-leaf-tint text-white' : 'border-transparent text-white/80 hover:text-white'
+                  active ? 'border-ink font-semibold' : 'border-transparent hover:border-ink/40'
                 }`}
               >
                 {item.label}
                 {item.badge ? (
-                  <span className="ml-2 inline-flex min-w-5 items-center justify-center rounded-full bg-leaf-tint px-1.5 text-[11px] font-bold text-ink">
+                  <span className="ml-2 inline-flex min-w-5 items-center justify-center rounded-full bg-ink px-1.5 text-[11px] font-bold text-white">
                     <span className="sr-only">, </span>{item.badge}<span className="sr-only"> new</span>
                   </span>
                 ) : null}

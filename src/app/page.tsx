@@ -13,18 +13,18 @@ export default async function HomePage() {
 
   return (
     <main id="content">
-      <section className="bg-forest text-white lg:grid lg:min-h-[min(46rem,calc(100dvh-72px))] lg:grid-cols-[1fr_1.15fr]">
+      <section className="bg-logo text-ink lg:grid lg:min-h-[min(46rem,calc(100dvh-72px))] lg:grid-cols-[1fr_1.15fr]">
         <div className="relative aspect-[5/4] sm:aspect-[16/9] lg:order-2 lg:aspect-auto">
           <Image src="/photos/wajir-planting-women-kdf.jpg" alt="A woman in an orange dress, a soldier and a Green Globe Realisation member press red soil around a new seedling in Wajir" fill priority sizes="(min-width: 1024px) 54vw, 100vw" className="object-cover" />
         </div>
         <div className="flex flex-col justify-center px-5 py-12 sm:px-8 sm:py-16 lg:py-20 lg:pl-[max(3rem,calc((100vw-84rem)/2+3rem))] lg:pr-14">
           <h1 className="title-1 max-w-[13ch]">Planting trees in Kenya&apos;s dry north</h1>
-          <p className="lead mt-6 max-w-[34rem] text-white/90">
+          <p className="lead mt-6 max-w-[34rem]">
             Green Globe Realisation works with schools, communities and government agencies to restore degraded land in Wajir and across Kenya.
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <Link href="/join/volunteer" className="btn btn-light">Volunteer with us</Link>
-            <Link href="/projects" className="btn btn-outline-light">See our projects</Link>
+            <Link href="/projects" className="btn btn-outline-ink">See our projects</Link>
           </div>
         </div>
       </section>
@@ -75,7 +75,7 @@ export default async function HomePage() {
         </section>
       )}
 
-      <section className="bg-soil text-white lg:grid lg:min-h-[32rem] lg:grid-cols-2">
+      <section className="bg-logo text-ink lg:grid lg:min-h-[32rem] lg:grid-cols-2">
         <div className="relative aspect-[3/2] lg:aspect-auto">
           <Image src="/photos/tree-nursery.jpg" alt="A man in a Green Globe Realisation vest walks between rows of seedlings in a tree nursery" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
         </div>
@@ -86,7 +86,7 @@ export default async function HomePage() {
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Link href="/join/volunteer" className="btn btn-light">Sign up to volunteer</Link>
-            <Link href="/join" className="btn btn-outline-light">Other ways to join</Link>
+            <Link href="/join" className="btn btn-outline-ink">Other ways to join</Link>
           </div>
         </div>
       </section>

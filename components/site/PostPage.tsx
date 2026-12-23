@@ -10,7 +10,7 @@ export default function PostPage({ post, more, programme }: { post: Post; more: 
   return (
     <main id="content">
       <PageHead title={post.title} lead={post.dek} photo={post.cover} back={list}>
-        <p className="mt-6 text-white/80">{[post.location, formatDate(post.publishedAt)].filter(Boolean).join(', ')}</p>
+        <p className="mt-6">{[post.location, formatDate(post.publishedAt)].filter(Boolean).join(', ')}</p>
       </PageHead>
       <section className="wrap py-10 sm:py-16">
         <div className="max-w-[42rem]">

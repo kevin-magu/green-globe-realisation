@@ -33,17 +33,17 @@ export default async function PanelLayout({ children }: { children: React.ReactN
   ];
   return (
     <>
-      <header className="bg-forest text-white">
+      <header className="bg-logo text-ink">
         <div className="wrap pt-4">
           <div className="flex items-center justify-between gap-4 pb-3">
             <Link href="/admin/dashboard" className="flex items-center gap-3 font-semibold">
-              <Image src="/logos/ggr-white.png" alt="" width={40} height={38} className="h-9 w-auto" />
+              <Image src="/logos/ggr-white.png" alt="" width={40} height={38} className="h-9 w-auto brightness-0" />
               <span>Website admin</span>
             </Link>
             <div className="flex items-center gap-2 text-[15px]">
-              <span className="hidden text-white/80 md:inline">{member.displayName}</span>
-              <Link href="/" target="_blank" className="hidden rounded-md border border-white/40 px-4 py-2 hover:bg-white hover:text-ink sm:block">View website</Link>
-              <form action={signOutAction}><button type="submit" className="rounded-md border border-white/40 px-4 py-2 hover:bg-white hover:text-ink">Sign out</button></form>
+              <span className="hidden md:inline">{member.displayName}</span>
+              <Link href="/" target="_blank" className="hidden rounded-md border border-ink px-4 py-2 hover:bg-ink hover:text-white sm:block">View website</Link>
+              <form action={signOutAction}><button type="submit" className="rounded-md border border-ink px-4 py-2 hover:bg-ink hover:text-white">Sign out</button></form>
             </div>
           </div>
           <AdminNav items={items} />

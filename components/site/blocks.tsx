@@ -20,15 +20,15 @@ export function PageHead({ title, lead, photo, back, children }: {
 }) {
   const text = (
     <>
-      {back && <Link href={back.href} className="mb-6 inline-block py-1 font-medium text-leaf-tint underline decoration-leaf-tint/40 underline-offset-4 hover:decoration-leaf-tint">{back.label}</Link>}
+      {back && <Link href={back.href} className="mb-6 inline-block py-1 font-semibold underline decoration-ink/40 decoration-2 underline-offset-4 hover:decoration-ink">{back.label}</Link>}
       <h1 className="title-1 max-w-[18ch] break-words">{title}</h1>
-      {lead && <p className="lead mt-5 max-w-[38rem] text-white/90">{lead}</p>}
+      {lead && <p className="lead mt-5 max-w-[38rem]">{lead}</p>}
       {children}
     </>
   );
-  if (!photo) return <header className="bg-forest text-white"><div className="wrap py-14 sm:py-20 lg:py-24">{text}</div></header>;
+  if (!photo) return <header className="bg-logo text-ink"><div className="wrap py-14 sm:py-20 lg:py-24">{text}</div></header>;
   return (
-    <header className="bg-forest text-white lg:grid lg:min-h-[34rem] lg:grid-cols-2">
+    <header className="bg-logo text-ink lg:grid lg:min-h-[34rem] lg:grid-cols-2">
       <div className="relative aspect-[4/3] sm:aspect-[16/9] lg:order-2 lg:aspect-auto">
         <Image src={photo.src} alt={photo.alt} fill priority sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
       </div>

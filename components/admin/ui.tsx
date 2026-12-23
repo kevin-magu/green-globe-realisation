@@ -7,7 +7,7 @@ export const inputClass =
   'w-full rounded-md border border-ink/35 bg-white px-4 py-3 text-base text-ink placeholder:text-ink/60 outline-none transition-colors focus:border-brand focus:ring-2 focus:ring-brand/15 disabled:bg-gray-50';
 
 export const primaryButton =
-  'inline-flex items-center justify-center gap-2 rounded-md bg-brand px-6 py-3 text-[15px] font-semibold text-white transition-colors hover:bg-brand-dark disabled:opacity-60';
+  'inline-flex items-center justify-center gap-2 rounded-md bg-logo px-6 py-3 text-[15px] font-semibold text-ink transition-colors hover:bg-ink hover:text-white disabled:opacity-60';
 
 export const secondaryButton =
   'inline-flex items-center justify-center gap-2 rounded-md border border-ink/35 bg-white px-5 py-2.5 text-[14px] font-semibold text-ink transition-colors hover:border-ink disabled:opacity-60';
@@ -39,7 +39,7 @@ export function Tabs({ items, current }: { items: { value: string; label: string
     <nav aria-label="Filter" className="mb-6 flex flex-wrap gap-2">
       {items.map(i => (
         <Link key={i.value} href={`?status=${i.value}`} aria-current={i.value === current ? 'page' : undefined}
-          className={`rounded-md border px-4 py-2 text-[15px] font-medium ${i.value === current ? 'border-brand bg-brand text-white' : 'border-line hover:border-ink'}`}>
+          className={`rounded-md border px-4 py-2 text-[15px] font-medium ${i.value === current ? 'border-logo bg-logo text-ink' : 'border-line hover:border-ink'}`}>
           {i.label}
         </Link>
       ))}

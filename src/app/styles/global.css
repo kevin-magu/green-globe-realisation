@@ -2,13 +2,12 @@
 @source "../../../components";
 
 @theme {
-  /* Logo green, darkened for text and buttons: 7.0:1 on white */
-  --color-brand: #245f14;
-  --color-brand-dark: #173f0d;
-  --color-leaf: #327e1a;
-  --color-leaf-tint: #a9dc8f;
-  /* Dark sections and the footer */
-  --color-forest: #10240c;
+  /* The logo's green, for banners, buttons and the footer. Text on it is always ink
+     (6.0:1). White on it is only 2.9:1, too faint to read. */
+  --color-logo: #44ac2e;
+  /* The same green, deeper, for small text and icons on white: 6.0:1 */
+  --color-brand: #2d711e;
+  --color-tint: #dcf1d6;
   /* The red ground in the Wajir photos */
   --color-soil: #a8441f;
   --color-ink: #151c13;
@@ -32,8 +31,9 @@
   input[type='checkbox'], input[type='radio'], input[type='file'], [role='button'] { cursor: pointer; }
   button:disabled, select:disabled, input:disabled { cursor: not-allowed; }
 
-  :focus-visible { outline: 3px solid var(--color-leaf); outline-offset: 3px; }
-  ::selection { @apply bg-brand text-white; }
+  :focus-visible { outline: 3px solid var(--color-brand); outline-offset: 3px; }
+  ::selection { @apply bg-logo text-ink; }
+  .bg-logo :focus-visible { outline-color: var(--color-ink); }
 
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -48,10 +48,12 @@
   .title-3 { @apply text-[1.3rem] leading-[1.2] sm:text-[1.5rem]; }
   .lead { @apply text-[1.125rem] leading-[1.6] sm:text-[1.25rem]; }
   .btn { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-md px-6 py-3 text-center text-base font-semibold transition-colors; }
-  .btn-brand { @apply bg-brand text-white hover:bg-brand-dark; }
-  .btn-light { @apply bg-white text-ink hover:bg-leaf-tint; }
+  .btn-brand { @apply bg-logo text-ink hover:bg-ink hover:text-white; }
+  .btn-light { @apply bg-white text-ink hover:bg-ink hover:text-white; }
+  .btn-ink { @apply bg-ink text-white hover:bg-white hover:text-ink; }
   .btn-outline { @apply border border-ink/30 text-ink hover:border-ink hover:bg-ink hover:text-white; }
-  .btn-outline-light { @apply border border-white/45 text-white hover:bg-white hover:text-ink; }
+  /* For use on the logo green */
+  .btn-outline-ink { @apply border-2 border-ink text-ink hover:bg-ink hover:text-white; }
   .link { @apply font-semibold text-brand underline decoration-brand/35 decoration-2 underline-offset-[5px] transition-colors hover:decoration-brand; }
 }
 
