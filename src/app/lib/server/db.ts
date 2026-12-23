@@ -50,6 +50,9 @@ export function db(): ReturnType<typeof postgres> {
     globalThis.__ggrSql = postgres(url, {
       ssl: local ? false : 'require',
       prepare: false,
+      // Skips a lookup on every new connection whose failure could not be caught here.
+      // Array columns are therefore read and written as JSON.
+      fetch_types: false,
       max: Number(process.env.DATABASE_POOL_MAX ?? 3),
       idle_timeout: 20,
       max_lifetime: 300,

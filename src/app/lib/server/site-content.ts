@@ -8,14 +8,19 @@ import { db, isDatabaseConfigured, withTimeout } from './db';
  * Published content for the public pages. With a database connected it comes
  * from there; without one, from data/content.json, so the site always builds.
  *
- * If a query fails while the site is running the error is passed on: Next.js
+ * A failed query is tried once more, which covers a dropped connection. If it
+ * fails again while the site is running the error is passed on: Next.js
  * then keeps serving the last good copy of the page. During a build there is
  * no earlier copy, so the built-in content is used instead.
  */
 async function load<T>(label: string, query: () => Promise<T>, builtIn: () => T): Promise<T> {
   if (!isDatabaseConfigured()) return builtIn();
   try {
-    return await withTimeout(query(), 8000, label);
+    return await withTimeout(query(), 6000, label).catch(async (err: Error) => {
+      console.warn(`Reading ${label} again after: ${err.message}`);
+      await new Promise(resolve => setTimeout(resolve, 250));
+      return withTimeout(query(), 6000, label);
+    });
   } catch (err) {
     if (process.env.NEXT_PHASE !== 'phase-production-build') throw err;
     console.error(`Could not read ${label} from the database, using the built-in content:`, (err as Error).message);
@@ -30,7 +35,7 @@ export const toDoc = (paragraphs: string[]): Doc => ({
 
 export const getProgrammes = cache((): Promise<Programme[]> =>
   load('programmes', async () => [...(await db().unsafe<Programme[]>(
-    `select slug, legacy_id as "legacyId", name, tagline, body, objectives, image, image_alt as "imageAlt"
+    `select slug, legacy_id as "legacyId", name, tagline, body, to_json(objectives) as objectives, image, image_alt as "imageAlt"
      from public.programmes order by position, name`,
   ))], () => seed.programmes as Programme[]));
 

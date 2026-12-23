@@ -81,14 +81,14 @@ export async function deleteProject(slug: string): Promise<void> {
 }
 
 export async function saveProgramme(original: string | null, p: Omit<Programme, 'legacyId'>): Promise<void> {
-  const values = [p.slug, p.name, p.tagline, p.body, p.objectives, p.image, p.imageAlt];
+  const values = [p.slug, p.name, p.tagline, p.body, JSON.stringify(p.objectives), p.image, p.imageAlt];
   if (original) {
     await db().unsafe(
-      `update public.programmes set name = $2, tagline = $3, body = $4, objectives = $5, image = $6, image_alt = $7, updated_at = now() where slug = $1`, values);
+      `update public.programmes set name = $2, tagline = $3, body = $4, objectives = array(select json_array_elements_text($5::text::json)), image = $6, image_alt = $7, updated_at = now() where slug = $1`, values);
   } else {
     await db().unsafe(
       `insert into public.programmes (slug, name, tagline, body, objectives, image, image_alt, position)
-       values ($1, $2, $3, $4, $5, $6, $7, coalesce((select max(position) from public.programmes), 0) + 1)`, values);
+       values ($1, $2, $3, $4, array(select json_array_elements_text($5::text::json)), $6, $7, coalesce((select max(position) from public.programmes), 0) + 1)`, values);
   }
 }
 
