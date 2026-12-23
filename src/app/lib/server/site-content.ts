@@ -2,13 +2,13 @@ import { cache } from 'react';
 import seed from '../../data/content.json';
 import type { Doc } from '../content';
 import type { Person, Post, PostKind, Programme, Project } from '../types';
-import { db, isDatabaseConfigured, withTimeout } from './db';
+import { db, isDatabaseConfigured, resetDb, withTimeout } from './db';
 
 /**
  * Published content for the public pages. With a database connected it comes
  * from there; without one, from data/content.json, so the site always builds.
  *
- * A failed query is tried once more, which covers a dropped connection. If it
+ * A failed query is tried once more on a new connection. If it
  * fails again while the site is running the error is passed on: Next.js
  * then keeps serving the last good copy of the page. During a build there is
  * no earlier copy, so the built-in content is used instead.
@@ -16,9 +16,11 @@ import { db, isDatabaseConfigured, withTimeout } from './db';
 async function load<T>(label: string, query: () => Promise<T>, builtIn: () => T): Promise<T> {
   if (!isDatabaseConfigured()) return builtIn();
   try {
-    return await withTimeout(query(), 6000, label).catch(async (err: Error) => {
+    const used = db();
+    return await withTimeout(query(), 3000, label).catch(async (err: Error) => {
       console.warn(`Reading ${label} again after: ${err.message}`);
-      await new Promise(resolve => setTimeout(resolve, 250));
+      // Several queries can fail together. Only the first one replaces the connections.
+      if (db() === used) resetDb();
       return withTimeout(query(), 6000, label);
     });
   } catch (err) {
@@ -38,6 +40,12 @@ export const getProgrammes = cache((): Promise<Programme[]> =>
     `select slug, legacy_id as "legacyId", name, tagline, body, to_json(objectives) as objectives, image, image_alt as "imageAlt"
      from public.programmes order by position, name`,
   ))], () => seed.programmes as Programme[]));
+
+/** Links for the menu. The built-in list stands in if the database cannot be reached, so a page never fails over its menu. */
+export async function getProgrammeLinks(): Promise<{ href: string; label: string }[]> {
+  const programmes = await getProgrammes().catch(() => seed.programmes);
+  return programmes.map(p => ({ href: `/programmes/${p.slug}`, label: p.name }));
+}
 
 export const getProjects = cache((): Promise<Project[]> =>
   load('projects', async () => [...(await db().unsafe<Project[]>(

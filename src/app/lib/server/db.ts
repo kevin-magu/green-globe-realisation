@@ -9,6 +9,7 @@ import postgres from 'postgres';
 
 declare global {
   var __ggrSql: ReturnType<typeof postgres> | undefined;
+  var __ggrSqlUsedAt: number | undefined;
 }
 
 export function isDatabaseConfigured(): boolean {
@@ -41,9 +42,27 @@ function normalizeDatabaseUrl(url: string): string {
   }
 }
 
+/**
+ * Vercel pauses a function between requests. Connections opened before the
+ * pause can be dead afterwards without the client noticing, and queries sent
+ * over them never return. So connections are not reused after a quiet spell.
+ */
+const MAX_QUIET_MS = 8000;
+
+/** Drops the current connections. The next db() call opens new ones. */
+export function resetDb(): void {
+  const old = globalThis.__ggrSql;
+  globalThis.__ggrSql = undefined;
+  // Queries still running get a few seconds to finish.
+  old?.end({ timeout: 5 }).catch(() => undefined);
+}
+
 export function db(): ReturnType<typeof postgres> {
   const raw = process.env.DATABASE_URL;
   if (!raw) throw new Error('DATABASE_URL is not set.');
+  const now = Date.now();
+  if (globalThis.__ggrSql && now - (globalThis.__ggrSqlUsedAt ?? 0) > MAX_QUIET_MS) resetDb();
+  globalThis.__ggrSqlUsedAt = now;
   if (!globalThis.__ggrSql) {
     const url = normalizeDatabaseUrl(raw);
     const local = /@(localhost|127\.0\.0\.1)[:/]/.test(url);
@@ -54,9 +73,9 @@ export function db(): ReturnType<typeof postgres> {
       // Array columns are therefore read and written as JSON.
       fetch_types: false,
       max: Number(process.env.DATABASE_POOL_MAX ?? 3),
-      idle_timeout: 20,
+      idle_timeout: 5,
       max_lifetime: 300,
-      connect_timeout: 15,
+      connect_timeout: 5,
     });
   }
   return globalThis.__ggrSql;

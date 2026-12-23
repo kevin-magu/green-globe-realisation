@@ -27,12 +27,14 @@ export default function Navbar({ programmes }: { programmes: Item[] }) {
   const pathname = usePathname() ?? '/';
   const [menu, setMenu] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
+  // The section unfolded in the phone menu.
+  const [section, setSection] = useState<string | null>(null);
   const bar = useRef<HTMLElement>(null);
   const groups = [
     { label: 'About', items: ABOUT, active: ['/about', '/partners', '/advocacy'].some(p => pathname.startsWith(p)) },
     { label: 'Programmes', items: [...programmes, { href: '/programmes', label: 'All programmes' }], active: pathname.startsWith('/programmes') },
   ];
-  const close = () => { setMenu(null); setOpen(false); };
+  const close = () => { setMenu(null); setOpen(false); setSection(null); };
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') { setMenu(null); setOpen(false); } };
@@ -95,7 +97,7 @@ export default function Navbar({ programmes }: { programmes: Item[] }) {
 
         <div className="flex items-center gap-1 sm:gap-2">
           <Link href="/donate" onClick={close} className="btn btn-brand min-h-11 px-4 py-2 sm:px-5 text-[15px]">Donate</Link>
-          <button type="button" onClick={() => setOpen(o => !o)} aria-expanded={open} aria-controls="phone-menu" aria-label={open ? 'Close menu' : 'Open menu'}
+          <button type="button" onClick={() => { setOpen(o => !o); setSection(null); }} aria-expanded={open} aria-controls="phone-menu" aria-label={open ? 'Close menu' : 'Open menu'}
             className="-mr-2 flex h-11 w-11 items-center justify-center rounded-md hover:bg-mist min-[1100px]:hidden">
             {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
@@ -109,27 +111,41 @@ export default function Navbar({ programmes }: { programmes: Item[] }) {
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }}
             className="absolute inset-x-0 top-full h-[calc(100dvh-73px)] overflow-y-auto overscroll-contain bg-white min-[1100px]:hidden"
           >
-            <div className="wrap pb-12 pt-4">
-              <ul>
-                {REST.map(i => (
-                  <li key={i.href} className="border-b border-line">
-                    <Link href={i.href} onClick={close} className="block py-4 text-[1.375rem] font-semibold tracking-display">{i.label}</Link>
+            <ul className="wrap pb-12 pt-2">
+              {groups.map(g => {
+                const unfolded = section === g.label;
+                const id = `phone-${g.label.toLowerCase()}`;
+                return (
+                  <li key={g.label} className="border-b border-line">
+                    <button type="button" aria-expanded={unfolded} aria-controls={id} onClick={() => setSection(unfolded ? null : g.label)}
+                      className={`flex w-full items-center justify-between py-4 text-left text-[1.375rem] font-semibold tracking-display ${g.active ? 'text-brand' : ''}`}>
+                      {g.label}
+                      <ChevronDown aria-hidden className={`h-6 w-6 shrink-0 transition-transform ${unfolded ? 'rotate-180' : ''}`} />
+                    </button>
+                    <AnimatePresence initial={false}>
+                      {unfolded && (
+                        <motion.div id={id} className="overflow-hidden" initial={{ height: 0 }} animate={{ height: 'auto' }} exit={{ height: 0 }} transition={{ duration: 0.2 }}>
+                          <ul className="pb-4">
+                            {g.items.map(i => (
+                              <li key={i.href}>
+                                <Link href={i.href} onClick={close} aria-current={pathname === i.href ? 'page' : undefined}
+                                  className={`flex min-h-12 items-center rounded-md px-4 py-2 text-[17px] active:bg-mist ${pathname === i.href ? 'font-semibold text-brand' : ''}`}>{i.label}</Link>
+                              </li>
+                            ))}
+                          </ul>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
                   </li>
-                ))}
-              </ul>
-              <div className="mt-8 grid gap-8 sm:grid-cols-2">
-                {groups.map(g => (
-                  <div key={g.label}>
-                    <p className="font-semibold text-brand">{g.label}</p>
-                    <ul className="mt-2">
-                      {g.items.map(i => (
-                        <li key={i.href}><Link href={i.href} onClick={close} className="block py-2.5 text-[17px]">{i.label}</Link></li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </div>
-            </div>
+                );
+              })}
+              {REST.map(i => (
+                <li key={i.href} className="border-b border-line">
+                  <Link href={i.href} onClick={close} aria-current={pathname.startsWith(i.href) ? 'page' : undefined}
+                    className={`block py-4 text-[1.375rem] font-semibold tracking-display ${pathname.startsWith(i.href) ? 'text-brand' : ''}`}>{i.label}</Link>
+                </li>
+              ))}
+            </ul>
           </motion.nav>
         )}
       </AnimatePresence>

@@ -6,7 +6,7 @@ import Footer from '@components/layout/Footer';
 import HideOnAdmin from '@components/layout/HideOnAdmin';
 import Consent from '@components/layout/Consent';
 import { SITE_NAME, siteUrl } from './lib/site';
-import { getProgrammes } from './lib/server/site-content';
+import { getProgrammeLinks } from './lib/server/site-content';
 
 const site = Schibsted_Grotesk({ subsets: ['latin', 'latin-ext'], variable: '--font-site', display: 'swap' });
 
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: '#10240c' };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const programmes = (await getProgrammes()).map(p => ({ href: `/programmes/${p.slug}`, label: p.name }));
+  const programmes = await getProgrammeLinks();
   return (
     <html lang="en-GB" data-scroll-behavior="smooth" className={site.variable}>
       <body>
